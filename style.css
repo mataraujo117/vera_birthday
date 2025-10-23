@@ -1,0 +1,361 @@
+/* 🌈 Fundo e alinhamento geral */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: linear-gradient(
+    to right,
+    #ff8177 0%,
+    #ff867a 0%,
+    #ff8c7f 21%,
+    #f99185 52%,
+    #cf556c 78%,
+    #b12a5b 100%
+  );
+  overflow: hidden;
+  margin: 0;
+}
+
+/* 🎁 Estrutura do presente */
+.birthday-gift {
+  position: relative;
+}
+
+/* Sombra do presente */
+.birthday-gift::before {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.4);
+  top: 90px;
+  left: -10px;
+}
+
+/* Oculta o checkbox */
+input#click {
+  display: none;
+}
+
+/* Caixa do presente */
+.gift {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  background-color: #e9c46a;
+}
+
+.gift::before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 100px;
+  background-color: #e76f51;
+  left: 62px;
+}
+
+.gift::after {
+  content: "";
+  position: absolute;
+  box-shadow: inset 0 10px rgba(0, 0, 0, 0.3);
+  width: 150px;
+  height: 100px;
+}
+
+/* Tampa do presente */
+.click {
+  position: absolute;
+  background-color: #e9c46a;
+  width: 170px;
+  height: 40px;
+  top: -40px;
+  left: -10px;
+  transform-origin: bottom left;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.click::before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 40px;
+  background-color: #e76f51;
+  left: 69px;
+}
+
+.click::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 0;
+  border-bottom: 30px solid #e76f51;
+  border-top: 30px solid #e76f51;
+  border-left: 0px solid transparent;
+  border-right: 30px solid transparent;
+  transform: rotate(-90deg);
+  left: 65px;
+  top: -47px;
+}
+
+/* Tampa abrindo */
+#click:checked + .click {
+  transform: rotate(-110deg) scaleX(0.85);
+}
+
+/* ✨ Mensagem */
+.wishes {
+  font-family: "Caveat", cursive;
+  position: absolute;
+  transition: 0.6s ease;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 100px;
+  text-align: center;
+  opacity: 0;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Quando o presente abre */
+#click:checked ~ .wishes {
+  opacity: 1;
+  transform: translate(-50%, -40px);
+}
+
+/* ✨ Sparkles */
+.sparkles {
+  position: absolute;
+  display: none;
+  top: -15px;
+  z-index: -2;
+  left: 40px;
+}
+
+#click:checked ~ .sparkles {
+  display: block;
+}
+
+/* Cada faísca */
+.spark1,
+.spark2,
+.spark3,
+.spark4,
+.spark5,
+.spark6 {
+  position: absolute;
+  background-color: #fee440;
+  border-radius: 50%;
+  top: -9px;
+  z-index: -1;
+}
+
+/* Animações das faíscas */
+.spark1 {
+  width: 8px;
+  height: 8px;
+  left: 30px;
+  top: -9px;
+  animation: fire 0.9s ease-in-out infinite, color 0.4s linear infinite;
+}
+.spark2 {
+  width: 9px;
+  height: 9px;
+  left: 33px;
+  top: -5px;
+  animation: fire2 0.28s ease-in-out infinite, color 0.4s linear infinite;
+}
+.spark3 {
+  width: 8.5px;
+  height: 8.5px;
+  left: 33px;
+  top: -5px;
+  animation: fire3 0.36s ease-in-out infinite, color2 0.4s linear infinite;
+}
+.spark4 {
+  width: 7px;
+  height: 7px;
+  left: 27px;
+  top: -5px;
+  animation: fire2 0.24s ease-in-out infinite, color2 0.2s linear infinite;
+}
+.spark5 {
+  width: 7px;
+  height: 7px;
+  left: 29px;
+  top: -5px;
+  animation: fire3 0.45s ease-in-out infinite, color 0.2s linear infinite;
+}
+.spark6 {
+  width: 6px;
+  height: 6px;
+  left: 29px;
+  top: -5px;
+  animation: fire 0.35s ease-in-out infinite, color2 0.2s linear infinite;
+}
+
+/* 🔥 Animações */
+@keyframes fire3 {
+  100% {
+    transform: translateX(20px) translateY(-93px);
+    opacity: 0.3;
+  }
+}
+@keyframes fire2 {
+  100% {
+    transform: translateX(-5px) translateY(-90px);
+    opacity: 0.3;
+  }
+}
+@keyframes fire {
+  100% {
+    transform: translateX(-25px) translateY(-95px);
+    opacity: 0.3;
+  }
+}
+@keyframes color {
+  from {
+    background-color: #d00000;
+  }
+  to {
+    background-color: #0081a7;
+  }
+}
+@keyframes color2 {
+  from {
+    background-color: #8cff00;
+  }
+  to {
+    background-color: #1d2d44;
+  }
+}
+
+/* 🧸 GIF do urso */
+.bear {
+  position: absolute;
+  bottom: -150px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  opacity: 0;
+  transition: all 0.8s ease;
+  z-index: 2;
+  width: 200px;
+  pointer-events: none;
+}
+
+/* Quando o presente é clicado */
+#click:checked ~ .bear {
+  opacity: 1;
+  transform: translateX(-50%) translateY(20px) scale(1);
+}
+
+/* 🎈 Balões */
+.balloon {
+  position: fixed;
+  width: 500px;
+  height: auto;
+  z-index: 10;
+  opacity: 0.9;
+  animation: float 5s ease-in-out infinite;
+}
+
+.balloon-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.balloon-right {
+  bottom: 20px;
+  right: 20px;
+  transform: scaleX(-1);
+  animation-delay: 2s;
+}
+
+/* Efeito de flutuar */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* 🌐 Responsividade */
+@media (max-width: 1024px) {
+  .gift {
+    width: 120px;
+    height: 80px;
+  }
+  .click {
+    width: 140px;
+    height: 35px;
+    top: -35px;
+  }
+  .click::before {
+    left: 55px;
+  }
+  .wishes {
+    font-size: 60px;
+    top: -120px;
+  }
+  .bear {
+    width: 150px;
+    bottom: -120px;
+  }
+  .balloon {
+    width: 90px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wishes {
+    font-size: 45px;
+    top: -100px;
+  }
+  .gift {
+    width: 100px;
+    height: 70px;
+  }
+  .click {
+    width: 120px;
+    height: 30px;
+    top: -30px;
+  }
+  .bear {
+    width: 130px;
+    bottom: -100px;
+  }
+  .balloon {
+    width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wishes {
+    font-size: 35px;
+    top: -80px;
+  }
+  .gift {
+    width: 90px;
+    height: 60px;
+  }
+  .click {
+    width: 110px;
+    height: 28px;
+    top: -28px;
+  }
+  .bear {
+    width: 100px;
+    bottom: -80px;
+  }
+  .balloon {
+    width: 60px;
+  }
+}
